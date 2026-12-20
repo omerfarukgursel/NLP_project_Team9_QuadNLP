@@ -122,5 +122,4 @@ Python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, scikit-learn 1.6.1, pan
 
 ## Team
 
-Şevval İlhan and Mustafa Berk Keleş (research leads), Abdullah Sağlam, Ömer Faruk Gürsel.
-We used Claude (Anthropic) for code, analysis and drafting; the team checked the numbers.
+Şevval İlhan, Abdullah Sağlam, Ömer Faruk Gürsel.
