@@ -1,0 +1,83 @@
+test pairs 11077 | documents 900 | change rate 0.173
+pair 1 macroF1 0.8426 P 0.715 R 0.771 errors 1026 FN 438 FP 588 predicted-change share 0.186
+pair 2 macroF1 0.8496 P 0.737 R 0.768 errors 967 FN 443 FP 524 predicted-change share 0.18
+pair 3 macroF1 0.8456 P 0.716 R 0.781 errors 1011 FN 419 FP 592 predicted-change share 0.188
+context 1 macroF1 0.8204 P 0.623 R 0.834 errors 1281 FN 318 FP 963 predicted-change share 0.231
+context 2 macroF1 0.8249 P 0.641 R 0.817 errors 1223 FN 350 FP 873 predicted-change share 0.22
+context 3 macroF1 0.828 P 0.639 R 0.836 errors 1215 FN 313 FP 902 predicted-change share 0.226
+
+                          subset  pairs  pair_error_pct  context_error_pct
+                            all  11077             9.0               11.2
+           true change (misses)   1911            22.7               17.1
+  true no-change (false alarms)   9166             6.2               10.0
+                      2 authors   3602             6.4                8.9
+                      3 authors   3623             9.3               11.0
+                      4 authors   3852            11.3               13.5
+         next to another change   3358            11.5               15.7
+within 2 pairs of document edge   3598             8.8               10.7
+         sentence of <= 5 words   2162             2.4                2.8
+macro-F1, documents with 2 authors: {'pair': 0.8153, 'context': 0.7793}
+macro-F1, documents with 3 authors: {'pair': 0.8416, 'context': 0.8266}
+macro-F1, documents with 4 authors: {'pair': 0.8521, 'context': 0.8322}
+pair wrong in all 3 seeds: 668 | in at least one: 1362
+context wrong in all 3 seeds: 742 | in at least one: 1788
+
+majority-vote errors: pair 974 | context 1189 | both 610 | only pair 364 | only context 579
+only-context errors: misses 106 false alarms 473
+only-pair errors:    misses 222 false alarms 142
+
+### both right (change)
+doc 4 pos 4 authors=4 label=1 p_pair=0.98 p_ctx=0.98
+  A: ITT: people so desperate to own the Republicans that they're willing to write off the blue cities of Texas most impacted by this who keep trying desperately to change thi
+  B: As a blue dot living in Alabama, I feel very sorry for the good people of Texas who want something better than a Republican shit show for their government.
+doc 338 pos 9 authors=3 label=1 p_pair=0.99 p_ctx=0.96
+  A: Biden found some files and notified the correct agency and returned them, likely out of carelessness but who fucking knows.
+  B: Honestly the Trump classified document thing would've been nothing if he was doing what Biden is doing now, returning all the docs and having his team scour his propertie
+doc 267 pos 4 authors=4 label=1 p_pair=1.00 p_ctx=0.99
+  A: Unless I’m reading this wrong, it essentially allows hate crimes to be prosecuted on a greater scale.
+  B: It's not banning hate speech, is treating people who incite crimes with hate speech as co-conspirators.
+doc 531 pos 2 authors=4 label=1 p_pair=0.98 p_ctx=0.97
+  A: The indication and provision for ectopic pregnancies being different from induced abortion just means that it’s a different path to the same end- termination of the pregn
+  B: “[T]he indication and treatment for ectopic pregnancies is distinct from the indication and provision of induced abortion”.
+
+### pair-only right, context misses
+doc 510 pos 9 authors=2 label=1 p_pair=0.93 p_ctx=0.10
+  A: Feel bad for her constitutents who will probably end up with a Republican filling her vacancy.
+  B: I’m afraid that if too many Democrats throw their hat into the ring while only 2 Republicans do the same, then the Republicans will end up being the top 2 in the blanket 
+doc 763 pos 3 authors=4 label=1 p_pair=0.99 p_ctx=0.21
+  A: Also playing right into Putins talking points.
+  B: But going back to the point of this discussion, by your own admission, there are very few far-left supporters of Putin and this war.
+doc 817 pos 11 authors=4 label=1 p_pair=1.00 p_ctx=0.27
+  A: It just makes no sense.
+  B: Ah yes.
+doc 374 pos 1 authors=2 label=1 p_pair=0.97 p_ctx=0.04
+  A: I wonder if they know that Israel has had cruise missiles that can reach Iran for about 30 years now.
+  B: Israel has other systems against this kind of missiles, like Arrow 2 and 3.
+
+### context-only false alarm
+doc 528 pos 6 authors=2 label=0 p_pair=0.04 p_ctx=0.94
+  A: Yes, people that are uneducated are more likely to vote Republican - but this divide pales, statistically speaking, in comparison to the divide between ethnicities, namel
+  B: In other words, with less education, the percentage of non-white voters that vote Republican increases far less drastically than the percentage of white voters that vote 
+doc 216 pos 4 authors=2 label=0 p_pair=0.01 p_ctx=0.96
+  A: It's the same as if someone said "I didn't rob the bank, if I did I would've done it totally differently and probably gotten away with more money."
+  B: Are you really going to turn around and accuse that person of wanting to rob a bank?
+doc 583 pos 4 authors=2 label=0 p_pair=0.03 p_ctx=0.92
+  A: Getting an abortion is alwayse an emergency "something-has-gone-wrong" occasuon wether it be an accidental pregnancy or the wanted fetus is not viable and may be putting 
+  B: Anti abortion laws hinder life saving procedures.
+doc 305 pos 12 authors=4 label=0 p_pair=0.06 p_ctx=0.86
+  A: There is no question at all that in a liberal democracy it must be possible to burn any book.
+  B: Personally, I think that burning books is entirely stupid.
+
+### both miss
+doc 341 pos 14 authors=2 label=1 p_pair=0.01 p_ctx=0.19
+  A: But how is this possible when the evidence is mounting that we have an expanding universe?
+  B: This makes me wonder if the heavier elements in our universe have then also been around longer (and in greater abundance) than we thought.
+doc 664 pos 3 authors=4 label=1 p_pair=0.00 p_ctx=0.03
+  A: The importance of the sheriff is that they are elected and therefore answer only to the public and voters.
+  B: If the sheriff gets to decide on their own what is and isn't constitutional, that sheriff is above the constitution.
+doc 746 pos 5 authors=3 label=1 p_pair=0.00 p_ctx=0.03
+  A: Ya know back when the worlds population was 1/4 what it is today.
+  B: They got 4% of the world's people and 25% of the world's prison population.
+doc 678 pos 1 authors=3 label=1 p_pair=0.08 p_ctx=0.06
+  A: Without a large majority to overcome any opposition to changing the filibuster rule, it'll never get a vote there.
+  B: The GOP would need a 50/50 (simple) majority in the house and a GOP president (who wouldn't veto the repeal), or a 2/3 majority in the house and senate (to override the v

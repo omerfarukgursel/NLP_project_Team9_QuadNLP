@@ -1,0 +1,10 @@
+subset,pairs,pair_error_pct,context_error_pct
+all,11077,9.0,11.2
+true change (misses),1911,22.7,17.1
+true no-change (false alarms),9166,6.2,10.0
+2 authors,3602,6.4,8.9
+3 authors,3623,9.3,11.0
+4 authors,3852,11.3,13.5
+next to another change,3358,11.5,15.7
+within 2 pairs of document edge,3598,8.8,10.7
+sentence of <= 5 words,2162,2.4,2.8

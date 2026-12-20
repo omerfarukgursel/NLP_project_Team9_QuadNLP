@@ -1,17 +1,20 @@
-"""Step 3: evaluate saved models on the frozen test set (once per model) + paired bootstrap over documents.
-Needs models/ from 02_train.py --save_model."""
+"""Evaluate the saved 3-epoch pair-only and context models on the hard TEST set (once per model),
+then compute the 95% paired bootstrap over test documents (1,000 resamples, seed 0).
+Needs models/hard_{pair,context}_s{1,2,3} from train/01 and train/02. Writes preds/test_hard_*.csv and test_results.json.
+Decision rule: real gain = mean gain >= 0.01 and the lower end of the interval > 0."""
 import os
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+WORK = os.environ.get("WORK_DIR", "/kaggle/working")
 import numpy as np, pandas as pd, torch, json
 from sklearn.metrics import f1_score
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-CSV, LEVEL, SEEDS = "/kaggle/working/pairs.csv", "hard", [1, 2, 3]
-MODES = ["pair"]   # baseline only for the mid-project report; use ["pair", "context"] for the final report
+CSV, LEVEL, SEEDS = f"{WORK}/pairs.csv", "hard", [1, 2, 3]
+MODES = ["pair", "context"]   # final report: both systems, paired bootstrap of the gain
 df = pd.read_csv(CSV, keep_default_na=False)
 te = df[(df.level == LEVEL) & (df.split == "test")].reset_index(drop=True)
 print("test pairs:", len(te), "| documents:", te.doc.nunique())   # expected 11077 / 900
-os.makedirs("/kaggle/working/preds", exist_ok=True)
+os.makedirs(f"{WORK}/preds", exist_ok=True)
 
 @torch.no_grad()
 def predict(path, colA, colB):
@@ -36,11 +39,11 @@ f1s = {m: [] for m in MODES}
 for mode in MODES:
     for s in SEEDS:
         tag = f"{LEVEL}_{mode}_s{s}"
-        logits = predict(f"/kaggle/working/models/{tag}", *cols[mode])
+        logits = predict(f"{WORK}/models/{tag}", *cols[mode])
         pred = logits.argmax(-1)
         o = te[["level", "doc", "pos", "n_authors", "label"]].copy()
         o["prob1"] = torch.softmax(torch.tensor(logits), -1)[:, 1].numpy(); o["pred"] = pred
-        o.to_csv(f"/kaggle/working/preds/test_{tag}.csv", index=False)
+        o.to_csv(f"{WORK}/preds/test_{tag}.csv", index=False)
         f = f1_score(y, pred, average="macro"); f1s[mode].append(f)
         print(tag, "test macro-F1 =", round(f, 4))
         c = np.zeros((D, 4))
@@ -70,7 +73,7 @@ if len(MODES) == 2:
     res["gain_context_minus_pair"] = dict(mean=round(g, 4), ci95=[round(glo, 4), round(ghi, 4)],
         real=bool(g >= 0.01 and glo > 0))
 print(json.dumps(res, indent=1))
-json.dump(res, open("/kaggle/working/test_results.json", "w"), indent=1)
+json.dump(res, open(f"{WORK}/test_results.json", "w"), indent=1)
 import transformers, sklearn, sys
 print("python", sys.version.split()[0], "| torch", torch.__version__, "| transformers", transformers.__version__,
       "| sklearn", sklearn.__version__, "| pandas", pd.__version__)
